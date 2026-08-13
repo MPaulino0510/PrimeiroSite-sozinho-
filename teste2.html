@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Mudou de guia no site</title>
+</head>
+
+<body>
+
+    <a href="teste3.html">
+    <hr class="linha2">
+        <button class="botao2">Outro</button>
+    </hr>
+    </a>
+
+    <p>Outras <strong>mensagens</strong></p>
+    <img class="image" src="image.png"></img>
+
+    <h2 class="texto">
+        Aqui terá outras mensagens, onde novas informações poderão ser colocadas,
+        e testando no site será possível ver se elas ficam centralizadas ou não.
+        Aqui terá outras mensagens, onde novas informações poderão ser colocadas,
+        e testando no site será possível ver se elas ficam centralizadas ou não.
+        Aqui terá outras mensagens, onde novas informações poderão ser colocadas,
+        e testando no site será possível ver se elas ficam centralizadas ou não.
+    </h2>
+
+   <script>
+
+const texto = document.querySelector(".texto");
+
+const conteudo = texto.textContent.trim();
+
+texto.textContent = "";
+
+const palavras = conteudo.split(/\s+/);
+
+palavras.forEach((palavra, i) => {
+
+    const span = document.createElement("span");
+
+    span.textContent = palavra;
+
+    span.style.animationDelay = `${i * 0.08}s`;
+
+    texto.appendChild(span);
+
+});
+
+</script>
+
+</body>
+</html>

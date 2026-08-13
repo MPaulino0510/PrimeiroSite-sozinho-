@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Outra imagem</title>
+</head>
+<body class="pagina2">
+
+    <!-- Imagem Principal -->
+    <img src="imagens/comida1.jpg" alt="Comida" class="comidas" id="comidas">
+
+    <!-- Setas de Navegação -->
+    <img class="seta2" id="btnAnterior" src="proximo.png" alt="Anterior">
+    <img class="seta" id="btnProximo" src="proximo.png" alt="Próximo">
+
+    <!-- Botão de Voltar ao Inicio -->
+    <a href="teste.html">
+        <button class="botao3">Começo</button>
+    </a>
+
+    <!-- Script JavaScript -->
+    <script>
+        const elementoImagem = document.getElementById("comidas");
+        const btnProximo = document.getElementById("btnProximo");
+        const btnAnterior = document.getElementById("btnAnterior");
+
+        let contador = 1;
+        const totalImagens = 3; 
+
+        function atualizarImagem() {
+            elementoImagem.src = `imagens/comida${contador}.jpg`;
+        }
+
+        function proximaImagem() {
+            contador++;
+            if (contador > totalImagens) {
+                contador = 1;
+            }
+            atualizarImagem();
+        }
+
+        function imagemAnterior() {
+            contador--;
+            if (contador < 1) {
+                contador = totalImagens;
+            }
+            atualizarImagem();
+        }
+
+        // Cliques com o mouse
+        btnProximo.addEventListener("click", proximaImagem);
+        btnAnterior.addEventListener("click", imagemAnterior);
+        elementoImagem.addEventListener("click", proximaImagem);
+
+        // Teclas do teclado
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "ArrowRight") {
+                proximaImagem();
+            } else if (event.key === "ArrowLeft") {
+                imagemAnterior();
+            }
+        });
+    </script>
+</body>
+</html>
